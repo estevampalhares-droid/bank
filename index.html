@@ -358,7 +358,8 @@ function aplicarLocal(op, dados) {
 function enfileirar(op) {
   estado.fila.push(op); gravar(K.fila, estado.fila);
   aplicarLocal(op, estado.dados); gravar(K.dados, estado.dados);
-  render(); enviarFila();
+  enviarFila();
+  try { render(); } catch (e) { console.error(e); }
 }
 
 function enviarFila() {
@@ -384,7 +385,7 @@ function receber(dados) {
   estado.fila.forEach(function (op) { aplicarLocal(op, dados); });
   estado.dados = dados; gravar(K.dados, dados);
   gravar(K.ult, Date.now());
-  render();
+  try { render(); } catch (e) { console.error(e); }
 }
 
 function sincronizar(manual) {
@@ -433,7 +434,7 @@ function resumoDoCicloDe(dataStr) {
 }
 function periodoTxt(c) {
   if (!c) return '';
-  if (!c.inicio) return 'até ' + dataBR(c.fim).slice(0, 5);
+  if (!c.inicio) return c.fim ? 'até ' + dataBR(new Date(new Date(c.fim + 'T12:00:00') - 864e5).toISOString().slice(0, 10)).slice(0, 5) : 'lance um salário para começar o mês';
   return c.fim ? dataBR(c.inicio).slice(0, 5) + ' a ' + dataBR(new Date(new Date(c.fim + 'T12:00:00') - 864e5).toISOString().slice(0, 10)).slice(0, 5) : 'desde ' + dataBR(c.inicio).slice(0, 5) + ' · em andamento';
 }
 function nomeCiclo(c) { if (!c) return 'Sem lançamentos'; return c.inicio ? c.rotulo.split(' (')[0] : c.rotulo; }
