@@ -370,8 +370,9 @@ function enviarFila() {
   return chamar(JSON.parse(JSON.stringify(op))).then(function (dados) {
     estado.fila.shift(); gravar(K.fila, estado.fila);
     estado.online = true;
-    receber(dados);
     estado.enviando = false;
+    receber(dados);
+    atualizarSync();
     return enviarFila();
   }).catch(function (e) {
     estado.enviando = false; estado.online = false; atualizarSync();
